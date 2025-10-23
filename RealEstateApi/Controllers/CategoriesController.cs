@@ -17,7 +17,6 @@ namespace RealEstateApi.Controllers
            //return _dbContext.CategoriesDataTable;
         }
 
-
         // GET api/<CategoriesController>/5
         [HttpGet("{id}")]
         public IActionResult Get(int id) 
@@ -34,9 +33,16 @@ namespace RealEstateApi.Controllers
             }
         }
 
+        // GET api/<Categories/GetSortCategories
+        [HttpGet("[action]")]
+        public IActionResult SortCategories()
+        {
+            return Ok(_dbContext.CategoriesDataTable.OrderByDescending(x => x.Name));
+        }
+
         // POST api/<CategoriesController>
         [HttpPost]
-        public IActionResult Post([FromBody] CategoryModel category)
+        public IActionResult Post([FromBody] Category category)
         {
             _dbContext.CategoriesDataTable.Add(category);
             _dbContext.SaveChanges();
@@ -45,7 +51,7 @@ namespace RealEstateApi.Controllers
 
         // PUT api/<CategoriesController>/5
         [HttpPut("{id}")]
-        public IActionResult Put(int id, [FromBody] CategoryModel categoryObj)
+        public IActionResult Put(int id, [FromBody] Category categoryObj)
         {
             var category = _dbContext.CategoriesDataTable.Find(id);
             if (category == null)
