@@ -24,7 +24,14 @@ namespace RealEstateApi.Controllers
         //public CategoryModel Get(int id)
         {
             var categoryData = _dbContext.CategoriesDataTable.FirstOrDefault(x => x.Id == id);
-                return Ok(categoryData);
+            if (categoryData == null)
+            {
+                return NotFound();
+            }
+            else
+            {
+            return Ok(categoryData);
+            }
         }
 
         // POST api/<CategoriesController>
@@ -41,11 +48,17 @@ namespace RealEstateApi.Controllers
         public IActionResult Put(int id, [FromBody] CategoryModel categoryObj)
         {
             var category = _dbContext.CategoriesDataTable.Find(id);
-            category.Name = categoryObj.Name;
-            category.ImageUrl = categoryObj.ImageUrl;
-            _dbContext.SaveChanges();
-            return Ok("Record Updated Successfully");
-
+            if (category == null)
+            {
+                return NotFound("No record found against this ID" + id);
+            }
+            else
+            {
+                category.Name = categoryObj.Name;
+                category.ImageUrl = categoryObj.ImageUrl;
+                _dbContext.SaveChanges();
+                return Ok("Record Updated Successfully");
+            }
         }
 
         // DELETE api/<CategoriesController>/5
@@ -53,9 +66,17 @@ namespace RealEstateApi.Controllers
         public IActionResult Delete(int id)
         {
            var categoryToDelete = _dbContext.CategoriesDataTable.Find(id);
-            _dbContext.CategoriesDataTable.Remove(categoryToDelete);
-            _dbContext.SaveChanges();
-            return Ok("Record Deleted");
+            if (categoryToDelete == null)
+            {
+                return NotFound("No record found against this ID" + id);
+            }
+            else
+            {
+
+                _dbContext.CategoriesDataTable.Remove(categoryToDelete);
+                _dbContext.SaveChanges();
+                return Ok("Record Deleted");
+            }
         }
     }
 }
