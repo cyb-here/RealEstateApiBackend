@@ -48,6 +48,9 @@ namespace RealEstateApi.Controllers
         [HttpDelete("{id}")]
         public void Delete(int id)
         {
+           var categoryToDelete = _dbContext.CategoriesDataTable.Find(id);
+            _dbContext.CategoriesDataTable.Remove(categoryToDelete);
+            _dbContext.SaveChanges();
         }
     }
 }
