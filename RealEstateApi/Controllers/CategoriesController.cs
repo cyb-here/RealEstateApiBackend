@@ -11,46 +11,51 @@ namespace RealEstateApi.Controllers
         ApiDbContext _dbContext = new ApiDbContext();
         // GET: api/<CategoriesController>
         [HttpGet]
-        public IEnumerable<CategoryModel> Get()
+        public IActionResult Get()
         {
-           return _dbContext.CategoriesDataTable;
+            return Ok(_dbContext.CategoriesDataTable);
+           //return _dbContext.CategoriesDataTable;
         }
+
 
         // GET api/<CategoriesController>/5
         [HttpGet("{id}")]
-        public CategoryModel Get(int id)
+        public IActionResult Get(int id) 
+        //public CategoryModel Get(int id)
         {
             var categoryData = _dbContext.CategoriesDataTable.FirstOrDefault(x => x.Id == id);
-                return categoryData;
+                return Ok(categoryData);
         }
 
         // POST api/<CategoriesController>
         [HttpPost]
-        public void Post([FromBody] CategoryModel category)
+        public IActionResult Post([FromBody] CategoryModel category)
         {
             _dbContext.CategoriesDataTable.Add(category);
             _dbContext.SaveChanges();
+            return StatusCode(StatusCodes.Status201Created);
         }
 
         // PUT api/<CategoriesController>/5
         [HttpPut("{id}")]
-        public void Put(int id, [FromBody] CategoryModel categoryObj)
+        public IActionResult Put(int id, [FromBody] CategoryModel categoryObj)
         {
             var category = _dbContext.CategoriesDataTable.Find(id);
             category.Name = categoryObj.Name;
             category.ImageUrl = categoryObj.ImageUrl;
             _dbContext.SaveChanges();
-
+            return Ok("Record Updated Successfully");
 
         }
 
         // DELETE api/<CategoriesController>/5
         [HttpDelete("{id}")]
-        public void Delete(int id)
+        public IActionResult Delete(int id)
         {
            var categoryToDelete = _dbContext.CategoriesDataTable.Find(id);
             _dbContext.CategoriesDataTable.Remove(categoryToDelete);
             _dbContext.SaveChanges();
+            return Ok("Record Deleted");
         }
     }
 }
