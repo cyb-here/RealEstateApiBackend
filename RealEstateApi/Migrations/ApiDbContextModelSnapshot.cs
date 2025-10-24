@@ -39,7 +39,7 @@ namespace RealEstateApi.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("CategoriesDataTable");
+                    b.ToTable("Categories");
                 });
 
             modelBuilder.Entity("RealEstateApi.Models.Property", b =>
@@ -53,7 +53,7 @@ namespace RealEstateApi.Migrations
                     b.Property<string>("Adress")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int?>("CategoryId")
+                    b.Property<int>("CategoryId")
                         .HasColumnType("int");
 
                     b.Property<string>("Detail")
@@ -112,7 +112,9 @@ namespace RealEstateApi.Migrations
                 {
                     b.HasOne("RealEstateApi.Models.Category", "Category")
                         .WithMany("Properties")
-                        .HasForeignKey("CategoryId");
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("RealEstateApi.Models.User", "User")
                         .WithMany("Properties")
