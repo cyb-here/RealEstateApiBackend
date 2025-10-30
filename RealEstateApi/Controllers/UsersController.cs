@@ -20,7 +20,7 @@ namespace RealEstateApi.Controllers
             _config = config;   
         }
 
-        [HttpPost("action")]
+        [HttpPost("Register")]
         public IActionResult Register([FromBody] User user)
         {
             var userExists = _dbContext.Users.FirstOrDefault(u => u.Email == user.Email);
@@ -39,13 +39,14 @@ namespace RealEstateApi.Controllers
            var currentUser = _dbContext.Users.FirstOrDefault(u => u.Email== user.Email && u.Password  == user.Password);
             if (currentUser == null)
             {
-                return NotFound();
+                return NotFound("User not found");
             }
             var securityKey =  new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_config["JWT:Key"]));
             var credentials =  new SigningCredentials(securityKey, SecurityAlgorithms.HmacSha256);
             var claims = new[]
             {
                 new Claim(ClaimTypes.Email, user.Email),
+                new Claim("userId", currentUser.Id.ToString())
             };
             var token = new JwtSecurityToken(
                 issuer: _config["JWT:Issuer"],
@@ -54,7 +55,7 @@ namespace RealEstateApi.Controllers
                 expires: DateTime.Now.AddMinutes(60),
                 signingCredentials: credentials);
             var jwt = new JwtSecurityTokenHandler().WriteToken(token);
-            return Ok(jwt);
+            return Ok(jwt); 
         }
     }
 }

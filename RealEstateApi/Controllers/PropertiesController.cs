@@ -22,7 +22,7 @@ namespace RealEstateApi.Controllers
             var propertiesResult = _dbContext.Properties.Where(c => c.CategoryId == categoryId);
             if(propertiesResult == null)
             {
-                return NotFound();
+                return NotFound("No such Category");
             }
             return Ok(propertiesResult);
         }
@@ -36,7 +36,7 @@ namespace RealEstateApi.Controllers
             var propertiesResult = _dbContext.Properties.FirstOrDefault(p=>p.Id==id);
             if (propertiesResult == null)
             {
-                return NotFound();
+                return NotFound("Requested property not found");
             }
             return Ok(propertiesResult);
         }
@@ -81,7 +81,7 @@ namespace RealEstateApi.Controllers
                 var userEmail = User.Claims.FirstOrDefault(c => c.Type == ClaimTypes.Email)?.Value;
                 var user = _dbContext.Users.FirstOrDefault(u=> u.Email == userEmail);
                 if (User == null) return NotFound();
-                property.IsTrending = false;
+                //property.IsTrending = false;
                 property.UserId = user.Id;
                 _dbContext.Properties.Add(property);
                 _dbContext.SaveChanges();
@@ -106,15 +106,14 @@ namespace RealEstateApi.Controllers
                 if (User == null) return NotFound();
                 if (propertyResult.UserId == user.Id)
                 {
-
                     propertyResult.Name = property.Name;
                     propertyResult.Detail = property.Detail;
                     propertyResult.Price = property.Price;
                     propertyResult.Adress = property.Adress;
-                    propertyResult.IsTrending = false;
+                    //propertyResult.IsTrending = false;
                     propertyResult.UserId = user.Id;
                     _dbContext.SaveChanges();
-                    return Ok("Record Updated Successfully");
+                    return Ok(new { message = "Record Updated Successfully" });
                 }
                 return BadRequest();
             }
@@ -141,7 +140,7 @@ namespace RealEstateApi.Controllers
                     _dbContext.Properties.Remove(propertyResult);
                     _dbContext.SaveChanges();
                     _dbContext.SaveChanges();
-                    return Ok("Record Deleted Successfully");
+                    return Ok(new { message = "Record Deleted Successfully" });
                 }
                 return BadRequest();
             }

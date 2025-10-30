@@ -11,7 +11,7 @@ namespace RealEstateApi.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
-                name: "CategoriesDataTable",
+                name: "Categories",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
@@ -21,7 +21,7 @@ namespace RealEstateApi.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_CategoriesDataTable", x => x.Id);
+                    table.PrimaryKey("PK_Categories", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -52,17 +52,18 @@ namespace RealEstateApi.Migrations
                     ImageUrl = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     Price = table.Column<double>(type: "float", nullable: false),
                     IsTrending = table.Column<bool>(type: "bit", nullable: false),
-                    CategoryId = table.Column<int>(type: "int", nullable: true),
+                    CategoryId = table.Column<int>(type: "int", nullable: false),
                     UserId = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Properties", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Properties_CategoriesDataTable_CategoryId",
+                        name: "FK_Properties_Categories_CategoryId",
                         column: x => x.CategoryId,
-                        principalTable: "CategoriesDataTable",
-                        principalColumn: "Id");
+                        principalTable: "Categories",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_Properties_Users_UserId",
                         column: x => x.UserId,
@@ -89,7 +90,7 @@ namespace RealEstateApi.Migrations
                 name: "Properties");
 
             migrationBuilder.DropTable(
-                name: "CategoriesDataTable");
+                name: "Categories");
 
             migrationBuilder.DropTable(
                 name: "Users");

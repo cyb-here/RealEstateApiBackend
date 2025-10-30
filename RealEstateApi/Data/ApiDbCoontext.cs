@@ -13,6 +13,8 @@ namespace RealEstateApi.Data
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             optionsBuilder.UseSqlServer(@"Server=(localdb)\ProjectModels;Database=RealEstateDb;");
+            //optionsBuilder.UseSqlServer(@"Data Source=SQL1002.site4now.net;Initial Catalog=db_abfd0f_realestatedb;User Id=db_abfd0f_realestatedb_admin;Password=prasadatneosoft-001;");
+
         }
     }
 }
